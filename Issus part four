@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIVIN AI Knowledge Encyclopedia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#eee;font-family:Arial}
+header{padding:22px;background:#111;border-bottom:1px solid #bd913e}
+h1{color:#eac36c;margin:0}
+header p{color:#aaa}
+main{max-width:1000px;margin:auto;padding:17px}
+input{width:100%;padding:14px;background:#171717;color:white;border:1px solid #555;border-radius:8px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#151515;border:1px solid #40321e;border-radius:12px;padding:17px}
+.card h3{color:#eac36c}
+button{padding:11px 16px;background:#c49a42;color:#080808;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.back{margin-bottom:18px}
+.notes{line-height:1.8;color:#ddd}
+.notes h2{color:#eac36c;margin-top:25px}
+.notes h3{color:#eac36c}
+.notes li{margin:8px 0}
+.tag{color:#c49a42;font-size:12px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#888}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FIVIN AI KNOWLEDGE ENCYCLOPEDIA</h1>
+<p>Complete Artificial Intelligence Learning Library</p>
+</header>
+
+<main>
+<section id="home">
+<h2>Explore Complete AI Knowledge</h2>
+<p>Har topic ke liye dedicated detailed notes.</p>
+<input id="search" placeholder="Search topics...">
+<div class="grid" id="topics"></div>
+</section>
+
+<section id="page" class="hidden">
+<button class="back" onclick="goBack()">← BACK TO ENCYCLOPEDIA</button>
+<div class="card">
+<span class="tag">FIVIN KNOWLEDGE LIBRARY</span>
+<h2 id="pageTitle"></h2>
+<div id="notes" class="notes"></div>
+</div>
+<button onclick="goBack()">← Back</button>
+</section>
+</main>
+
+<footer>FIVIN AI • Knowledge for Everyone</footer>
+
+<script>
+const data=[
+{
+title:"Artificial Intelligence",
+intro:"Artificial Intelligence (AI) computer science ka ek field hai jisme aise systems banaye jate hain jo language, patterns, images aur decisions jaise tasks perform kar sakte hain.",
+sections:[
+["Definition","AI aisi technology hai jo data aur computational methods ki madad se intelligent tasks perform karti hai."],
+["How it works","AI systems data, algorithms aur trained models ka use karte hain. Input process hota hai aur system output generate karta hai."],
+["Types of AI","Narrow AI specific tasks ke liye hoti hai. General AI ek proposed broad intelligence concept hai. Superintelligence hypothetical concept hai."],
+["Real examples","Voice assistants, recommendation systems, translation, image recognition aur chatbots."],
+["Advantages","Repetitive tasks automate karna, information organize karna aur complex data analyze karna."],
+["Limitations","AI galat information de sakta hai, bias inherit kar sakta hai aur context misunderstand kar sakta hai."],
+["Important note","AI ka output hamesha reliable nahi hota. Important facts verify karna zaroori hai."]
+]},
+{
+title:"Large Language Models",
+intro:"LLM ek AI model hai jo language data ke patterns seekhkar text understand aur generate karta hai.",
+sections:[
+["Definition","Large Language Model ek machine learning model hai jo large-scale language data par train hota hai."],
+["Working","Model text ko tokens mein process karta hai aur context ke basis par agla token predict karta hai."],
+["Capabilities","Writing, summarization, translation, reasoning assistance, coding aur question answering."],
+["Examples","GPT, Claude, Gemini, Llama aur DeepSeek model families."],
+["Limitations","Hallucinations, outdated knowledge, context limits aur inconsistent reasoning."],
+["Better results","Clear instructions, relevant context, examples aur expected output format provide karein."]
+]},
+{
+title:"AI Model Encyclopedia",
+intro:"AI models alag-alag architecture, training methods aur capabilities ke saath develop kiye jate hain.",
+sections:[
+["Model families","GPT, Claude, Gemini, Llama, DeepSeek aur Mistral notable model families hain."],
+["Model selection","Coding, research, writing, image generation aur speed ke liye different models suitable ho sakte hain."],
+["Evaluation","Accuracy, latency, context window, tool support aur independent benchmarks compare karein."],
+["Important difference","Ek model family ke different versions ki capabilities aur limitations alag ho sakti hain."]
+]},
+{
+title:"AI APIs",
+intro:"API ek interface hai jiske zariye do software systems ek doosre se communicate karte hain.",
+sections:[
+["Definition","Application Programming Interface software communication ka structured method hai."],
+["How APIs work","Client request send karta hai, server process karta hai aur response return karta hai."],
+["Main components","Endpoint, HTTP method, headers, authentication, request body aur response."],
+["Common errors","401 authentication, 403 permission, 404 endpoint not found, 429 rate limit aur 500 server error."],
+["Security","API keys ko backend environment variables mein store karein. Public frontend ya GitHub repository mein secrets expose na karein."],
+["Testing","Request status, response format, logs aur provider documentation verify karein."]
+]},
+{
+title:"Prompt Engineering",
+intro:"Prompt engineering AI ko clear, useful aur structured instructions dene ka method hai.",
+sections:[
+["Definition","Prompt ek instruction ya input hai jo AI ko task batata hai."],
+["Structure","Role, objective, context, constraints aur output format define karein."],
+["Example","Act as a web developer. Build a responsive website with working navigation and explain backend requirements."],
+["Common mistakes","Vague instructions, missing context aur contradictory requirements."],
+["Advanced technique","Complex task ko smaller steps mein divide karein aur output review karwayein."]
+]},
+{
+title:"AI Agents",
+intro:"AI agent ek software system hai jo model, tools aur instructions ke zariye tasks complete karne mein madad karta hai.",
+sections:[
+["Components","Model, tools, instructions, memory aur orchestration."],
+["Workflow","User task deta hai, agent plan banata hai, permitted tools use karta hai aur results return karta hai."],
+["Examples","Research agents, coding assistants aur customer support agents."],
+["Risks","Incorrect tool use, excessive permissions aur unreliable outputs."],
+["Best practices","Least privilege, human approval, logs aur testing."]
+]},
+{
+title:"AI Automation",
+intro:"AI automation AI ko software workflows ke saath connect karti hai.",
+sections:[
+["Definition","Automation repetitive tasks ko predefined workflows se execute karti hai."],
+["Examples","Email classification, document processing aur data organization."],
+["n8n","n8n ek workflow automation platform hai jisme nodes aur integrations use hote hain."],
+["Common problems","Invalid credentials, missing data, incorrect JSON aur failed nodes."],
+["Solutions","Workflow execution logs, input-output inspection aur error handling use karein."]
+]},
+{
+title:"AI Coding",
+intro:"AI coding assistants software development mein code generate, explain aur debug karne mein help karte hain.",
+sections:[
+["Capabilities","HTML, CSS, JavaScript, PHP aur doosri supported languages mein coding assistance."],
+["Debugging","Error message, relevant code aur expected behavior provide karein."],
+["Best practice","Small changes, version control, tests aur code review."],
+["Limitations","Generated code incomplete, outdated ya insecure ho sakta hai."],
+["Verification","Code ko test environment mein run karein aur expected output check karein."]
+]},
+{
+title:"AI Security",
+intro:"AI security mein AI systems, user data, model integrations aur connected tools ki protection shamil hai.",
+sections:[
+["Core principles","Confidentiality, integrity aur availability."],
+["API protection","Secrets ko secure backend par rakhein."],
+["Access control","Users aur agents ko minimum required permissions dein."],
+["Common risks","Data leakage, prompt injection aur insecure integrations."],
+["Protection","Input validation, access control, logging aur security testing."]
+]},
+{
+title:"AI Research",
+intro:"AI research ka maqsad AI capabilities, limitations aur new methods ko systematically investigate karna hai.",
+sections:[
+["Research process","Question define karein, sources collect karein, evidence evaluate karein aur conclusions likhein."],
+["Reliable sources","Peer-reviewed papers, official documentation aur reputable research institutions."],
+["Evaluation","Benchmarks aur testing methodology ko samjhein."],
+["Limitations","Ek benchmark result real-world performance ka complete proof nahi hota."]
+]},
+{
+title:"AGI",
+intro:"Artificial General Intelligence ek proposed AI concept hai jisme system ko diverse intellectual tasks par broad capabilities hasil hongi.",
+sections:[
+["Definition","AGI ki universally accepted operational definition abhi established nahi hai."],
+["Current AI","Modern AI systems kai impressive tasks perform karte hain, lekin unki limitations bhi hain."],
+["Research","Generalization, reasoning, learning aur reliability important research areas hain."],
+["Evaluation","Broad real-world testing aur independent evidence ki zaroorat hai."],
+["Important distinction","Advanced chatbot hona apne aap mein AGI ka proof nahi hai."]
+]},
+{
+title:"AI Limitations & Solutions",
+intro:"AI powerful hai lekin uske outputs, tools aur access par technical aur practical limitations hoti hain.",
+sections:[
+["Hallucinations","AI plausible lekin incorrect information produce kar sakta hai. Reliable sources se verify karein."],
+["Context limits","Large input ko manageable sections mein divide karein."],
+["API restrictions","Provider ke documented limits aur account permissions check karein."],
+["Coding failures","Error logs aur reproducible test cases provide karein."],
+["Unavailable features","Official alternatives aur supported integrations explore karein."],
+["Important","Har limitation ko prompt se bypass nahi kiya ja sakta. Kuch restrictions actual technical ya safety boundaries hoti hain."]
+]}
+];
+
+const home=document.getElementById("home");
+const page=document.getElementById("page");
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("topics").innerHTML=data
+.filter(x=>x.title.toLowerCase().includes(q)||
+x.intro.toLowerCase().includes(q))
+.map((x,i)=>`
+<div class="card">
+<span class="tag">DETAILED NOTES</span>
+<h3>${x.title}</h3>
+<p>${x.intro}</p>
+<button onclick="openPage(${data.indexOf(x)})">EXPLORE FULL NOTES →</button>
+</div>`).join("");
+}
+
+function openPage(i){
+const d=data[i];
+document.getElementById("pageTitle").textContent=d.title;
+document.getElementById("notes").innerHTML=
+`<h2>Introduction</h2><p>${d.intro}</p>`+
+d.sections.map((s,i)=>`
+<h2>${i+1}. ${s[0]}</h2>
+<p>${s[1]}</p>`).join("")+
+`<h2>Summary</h2><p>${d.title} ko samajhne ke liye concepts, practical applications aur limitations tino ko samajhna important hai.</p>`;
+home.classList.add("hidden");
+page.classList.remove("hidden");
+window.scrollTo(0,0);
+history.pushState({topic:i},"","#topic-"+i);
+}
+
+function goBack(){
+page.classList.add("hidden");
+home.classList.remove("hidden");
+history.pushState({home:true},"",location.pathname);
+window.scrollTo(0,0);
+}
+
+window.onpopstate=function(){
+page.classList.add("hidden");
+home.classList.remove("hidden");
+};
+
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
