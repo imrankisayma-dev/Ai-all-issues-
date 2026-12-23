@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIVIN Part 8 - AI Coding</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;margin:0}
+header,main{padding:20px;max-width:900px;margin:auto}
+h1,h2{color:#eac36c}
+.card{background:#151515;border:1px solid #49371c;padding:18px;border-radius:12px;margin:14px 0;line-height:1.8}
+input{padding:12px;width:95%;background:#222;color:white}
+</style>
+</head>
+<body>
+<header><h1>FIVIN AI KNOWLEDGE</h1>PART 08 • AI CODING</header>
+<main>
+<h2>Complete AI Coding Notes</h2>
+<input id="search" placeholder="Search..." oninput="filter()">
+<div id="notes"></div>
+<script>
+const data=[
+["Introduction","AI coding software development mein AI models ki madad se code generate, explain, test aur debug karne ka process hai."],
+["HTML","HTML web pages ka structure define karti hai."],
+["CSS","CSS web pages ki styling, layout aur responsiveness control karti hai."],
+["JavaScript","JavaScript web applications mein interactive behavior add karti hai."],
+["PHP","PHP server-side programming language hai jo backend applications bana sakti hai."],
+["Python","Python automation, data science, backend aur AI development mein use hoti hai."],
+["GitHub","GitHub repositories mein code host, manage aur collaborate kiya jata hai."],
+["Version Control","Version control code changes track aur previous versions restore karne mein help karta hai."],
+["Debugging","Debugging errors ko identify aur fix karne ka process hai."],
+["Testing","Unit, integration aur end-to-end tests software behavior verify karte hain."],
+["Code Review","Code review quality, readability aur security check karta hai."],
+["AI Code Generation","AI requirements ke basis par code suggest kar sakta hai. Generated code ko run aur review karna zaroori hai."],
+["Deployment","Deployment application ko hosting ya production environment par publish karna hai."],
+["Common Errors","Syntax errors, missing dependencies, incorrect configuration aur API failures common problems hain."],
+["Limitations","AI generated code incomplete ya insecure ho sakta hai. Testing aur human review zaroori hain."]
+];
+function render(a){
+document.getElementById("notes").innerHTML=a.map((x,i)=>`<div class="card"><h2>${i+1}. ${x[0]}</h2>${x[1]}</div>`).join("");
+}
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+render(data.filter(x=>x.join(" ").toLowerCase().includes(q)));
+}
+render(data);
+</script>
+</main>
+</body>
+</html>
