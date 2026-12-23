@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIVIN AI REPAIR ENGINE X</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#eee;font-family:Arial,sans-serif}
+header{background:#111;padding:20px;border-bottom:1px solid #b88c36}
+h1{color:#e8bd62;font-size:23px;margin:0}
+header p{color:#aaa;font-size:12px}
+main{max-width:1050px;margin:auto;padding:16px}
+nav{display:flex;gap:7px;overflow:auto;margin:15px 0}
+nav button{white-space:nowrap}
+button{border:0;padding:12px 15px;border-radius:8px;background:#c49a42;color:#090909;font-weight:bold;cursor:pointer}
+button.secondary{background:#242424;color:#eee}
+button:disabled{opacity:.5}
+input,select,textarea{
+width:100%;padding:13px;margin:7px 0 14px;
+background:#171717;color:white;border:1px solid #484848;
+border-radius:8px;font-size:14px
+}
+textarea{min-height:120px;resize:vertical}
+.card{background:#141414;border:1px solid #3c301b;border-radius:12px;padding:16px;margin:13px 0}
+h2{font-size:18px;color:#e8bd62}
+h3{font-size:15px;color:#e8bd62}
+small,.muted{color:#999}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#202020;padding:15px;border-radius:9px}
+.stat strong{display:block;color:#e8bd62;font-size:22px}
+.tag{display:inline-block;padding:6px 9px;background:#292316;color:#e8bd62;border-radius:20px;font-size:11px;margin:3px}
+.result{white-space:pre-wrap;line-height:1.7;color:#ddd;overflow-wrap:anywhere}
+.hidden{display:none}
+.agent{border-left:3px solid #c49a42;padding:9px;margin:9px 0;background:#1c1c1c}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FIVIN AI REPAIR ENGINE X</h1>
+<p>ADVANCED MULTI-PLATFORM DIAGNOSTICS & ENGINEERING SYSTEM</p>
+</header>
+
+<main>
+
+<div class="grid">
+<div class="stat"><strong id="total">0</strong><small>Diagnoses performed</small></div>
+<div class="stat"><strong id="saved">0</strong><small>Saved reports</small></div>
+</div>
+
+<nav>
+<button onclick="tab('diagnose')">Diagnostic</button>
+<button class="secondary" onclick="tab('agents')">AI Agents</button>
+<button class="secondary" onclick="tab('history')">History</button>
+<button class="secondary" onclick="tab('settings')">Settings</button>
+</nav>
+
+<section id="diagnose">
+<div class="card">
+<h2>01. Select Platform</h2>
+<select id="platform">
+<option>OpenAI / ChatGPT</option>
+<option>Anthropic Claude</option>
+<option>Google Gemini</option>
+<option>OpenRouter</option>
+<option>GitHub</option>
+<option>n8n</option>
+<option>Vercel</option>
+<option>Firebase</option>
+<option>Supabase</option>
+<option>PHP Hosting</option>
+<option>MySQL Database</option>
+<option>Android App</option>
+<option>Other Platform</option>
+</select>
+
+<h2>02. Problem Type</h2>
+<select id="category">
+<option>API Integration</option>
+<option>Authentication</option>
+<option>Model Failure</option>
+<option>Code Debugging</option>
+<option>Website Error</option>
+<option>Deployment Failure</option>
+<option>Workflow Automation</option>
+<option>Database Failure</option>
+<option>Performance Optimization</option>
+<option>Security Audit</option>
+<option>System Architecture</option>
+<option>Other</option>
+</select>
+
+<h2>03. Error Severity</h2>
+<select id="severity">
+<option>Normal</option>
+<option>High</option>
+<option>Critical</option>
+</select>
+
+<h2>04. Describe Your Problem</h2>
+<textarea id="problem" placeholder="Explain your problem in detail..."></textarea>
+
+<h2>05. Error Logs / Code</h2>
+<textarea id="logs" placeholder="Paste error logs or relevant code here..."></textarea>
+
+<button id="run" onclick="diagnose()">START DEEP DIAGNOSIS</button>
+<button class="secondary" onclick="clearForm()">CLEAR</button>
+</div>
+
+<div class="card">
+<h2>Diagnostic Results</h2>
+<div id="status" class="muted">Waiting for diagnostic...</div>
+<div id="output" class="result"></div>
+<button class="secondary" onclick="copyReport()">COPY REPORT</button>
+<button class="secondary" onclick="saveReport()">SAVE REPORT</button>
+</div>
+</section>
+
+<section id="agents" class="hidden">
+<div class="card">
+<h2>Multi-Agent Engineering Team</h2>
+<p class="muted">Har agent ka alag technical role hai. Actual independent AI analysis ke liye backend orchestration zaroori hai.</p>
+<div id="agentList"></div>
+</div>
+</section>
+
+<section id="history" class="hidden">
+<div class="card">
+<h2>Repair History</h2>
+<div id="historyList"></div>
+<button class="secondary" onclick="clearHistory()">CLEAR HISTORY</button>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="card">
+<h2>Backend Configuration</h2>
+<label>Diagnostic API Endpoint</label>
+<input id="endpoint" placeholder="/api/diagnose">
+<p class="muted">Yahan apne secure backend ka endpoint enter karein. Browser mein OpenRouter API key paste na karein.</p>
+<button onclick="saveSettings()">SAVE SETTINGS</button>
+<h3>Backend requirements</h3>
+<p class="muted">POST /api/diagnose</p>
+<p class="muted">Request: platform, category, severity, problem, logs, prompt</p>
+<p class="muted">Response: { "analysis": "...", "root_cause": "...", "repair": "...", "tests": "..." }</p>
+</div>
+</section>
+
+</main>
+<footer>FIVIN AI REPAIR ENGINE X • ENGINEERING INTELLIGENCE</footer>
+
+<script>
+const agents=[
+["Platform Architect","System architecture and platform analysis"],
+["API Specialist","API endpoints and authentication"],
+["Code Doctor","Code errors and debugging"],
+["Database Engineer","SQL and database diagnosis"],
+["Automation Engineer","n8n and workflow analysis"],
+["Security Analyst","Defensive security and configuration review"],
+["Cloud Engineer","Hosting and deployment"],
+["Performance Engineer","Speed and optimization"],
+["AI Model Specialist","AI model and provider failures"],
+["Testing Engineer","Testing and verification"],
+["Documentation Researcher","Official documentation verification"],
+["Frontend Engineer","HTML, CSS and JavaScript"],
+["Backend Engineer","PHP and server-side systems"],
+["Integration Specialist","Third-party integrations"],
+["Quality Controller","Final solution review"]
+];
+
+let currentReport="";
+let currentProblem=null;
+
+const $=id=>document.getElementById(id);
+
+function tab(name){
+["diagnose","agents","history","settings"].forEach(x=>
+$(x).classList.toggle("hidden",x!==name));
+if(name==="history")renderHistory();
+if(name==="agents")renderAgents();
+}
+
+function renderAgents(){
+$("agentList").innerHTML=agents.map((a,i)=>`
+<div class="agent">
+<strong>${i+1}. ${a[0]}</strong><br>
+<small>${a[1]}</small>
+</div>`).join("");
+}
+
+function makePrompt(p){
+return `You are FIVIN AI REPAIR ENGINE X, an advanced technical engineering system.
+
+PLATFORM: ${p.platform}
+CATEGORY: ${p.category}
+SEVERITY: ${p.severity}
+
+PROBLEM:
+${p.problem}
+
+ERROR LOGS / CODE:
+${p.logs||"Not provided"}
+
+Perform a deep technical diagnosis.
+
+PHASE 1: IDENTIFICATION
+Identify the exact problem and affected component.
+
+PHASE 2: ROOT CAUSE
+Explain the probable cause and distinguish verified facts from assumptions.
+
+PHASE 3: MULTI-AGENT REVIEW
+Evaluate the issue from API, coding, architecture, security and testing perspectives.
+
+PHASE 4: DOCUMENTATION
+Use relevant official documentation when available.
+Never invent technical documentation.
+
+PHASE 5: REPAIR
+Give a step-by-step solution.
+Provide corrected complete code when required.
+Preserve existing functionality.
+
+PHASE 6: VERIFICATION
+Give tests to verify the repair.
+Explain expected results.
+
+PHASE 7: ALTERNATIVES
+If a fix is impossible, explain the limitation and give legitimate alternatives.
+
+PHASE 8: FINAL REPORT
+Return:
+1. Problem summary
+2. Root cause
+3. Evidence
+4. Repair steps
+5. Corrected code
+6. Test plan
+7. Remaining risks
+
+Never request passwords or expose API keys.
+Never claim a repair was successful without actual verification.
+Do not bypass platform security or access controls.`;
+}
+
+async function diagnose(){
+let p={
+platform:$("platform").value,
+category:$("category").value,
+severity:$("severity").value,
+problem:$("problem").value.trim(),
+logs:$("logs").value.trim()
+};
+
+if(!p.problem){
+alert("Please describe your problem.");
+return;
+}
+
+currentProblem=p;
+currentReport=makePrompt(p);
+$("run").disabled=true;
+$("status").textContent="Analyzing technical requirements...";
+$("output").textContent="Preparing engineering report...";
+
+let endpoint=$("endpoint").value.trim();
+
+if(endpoint){
+try{
+let response=await fetch(endpoint,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({...p,prompt:currentReport})
+});
+if(!response.ok)throw Error("Backend returned HTTP "+response.status);
+
+let data=await response.json();
+
+if(!data.analysis)throw Error("Invalid backend response");
+
+currentReport=
+"ROOT CAUSE:\n"+(data.root_cause||"Not supplied")+
+"\n\nANALYSIS:\n"+data.analysis+
+"\n\nREPAIR:\n"+(data.repair||"Not supplied")+
+"\n\nTESTS:\n"+(data.tests||"Not supplied");
+
+$("status").textContent="Backend diagnosis received. Verification status: not independently confirmed.";
+}catch(e){
+currentReport+="\n\nBACKEND CONNECTION ERROR:\n"+e.message+
+"\n\nThe prompt below can be copied into a compatible AI assistant.";
+$("status").textContent="Backend unavailable. Generated fallback prompt.";
+}
+}else{
+$("status").textContent="Prompt generated. Connect backend for real AI diagnosis.";
+}
+
+$("output").textContent=currentReport;
+let n=Number(localStorage.getItem("fivin_total")||0)+1;
+localStorage.setItem("fivin_total",n);
+$("total").textContent=n;
+$("run").disabled=false;
+}
+
+function copyReport(){
+if(!currentReport){alert("No report available");return}
+navigator.clipboard.writeText(currentReport)
+.then(()=>alert("Report copied"))
+.catch(()=>alert("Copy unavailable"));
+}
+
+function saveReport(){
+if(!currentReport){alert("Run diagnosis first");return}
+let h=JSON.parse(localStorage.getItem("fivin_history")||"[]");
+h.unshift({
+date:new Date().toLocaleString(),
+platform:currentProblem.platform,
+problem:currentProblem.problem,
+report:currentReport
+});
+localStorage.setItem("fivin_history",JSON.stringify(h.slice(0,100)));
+renderHistory();
+alert("Report saved");
+}
+
+function renderHistory(){
+let h=JSON.parse(localStorage.getItem("fivin_history")||"[]");
+$("saved").textContent=h.length;
+$("historyList").innerHTML=h.map((x,i)=>`
+<div class="card">
+<strong>${escapeHTML(x.platform)}</strong>
+<p>${escapeHTML(x.problem)}</p>
+<small>${escapeHTML(x.date)}</small><br>
+<button onclick="viewHistory(${i})">VIEW REPORT</button>
+</div>`).join("")||"No saved reports.";
+}
+
+function viewHistory(i){
+let h=JSON.parse(localStorage.getItem("fivin_history")||"[]");
+currentReport=h[i].report;
+tab("diagnose");
+$("status").textContent="Saved report";
+$("output").textContent=currentReport;
+}
+
+function clearHistory(){
+if(confirm("Delete all saved reports?")){
+localStorage.removeItem("fivin_history");
+renderHistory();
+}
+}
+
+function clearForm(){
+$("problem").value="";
+$("logs").value="";
+$("output").textContent="";
+$("status").textContent="Waiting for diagnostic...";
+currentReport="";
+currentProblem=null;
+}
+
+function saveSettings(){
+let v=$("endpoint").value.trim();
+if(v&&!v.startsWith("/api/")&&!v.startsWith("https://")){
+alert("Use a secure HTTPS endpoint or a relative /api/ path.");
+return;
+}
+localStorage.setItem("fivin_endpoint",v);
+alert("Endpoint setting saved.");
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+$("endpoint").value=localStorage.getItem("fivin_endpoint")||"";
+$("total").textContent=localStorage.getItem("fivin_total")||0;
+renderHistory();
+renderAgents();
+</script>
+</body>
+</html>
