@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Platform Troubleshooter Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial}
+header{padding:23px;background:#121212;border-bottom:1px solid #c49a42}
+h1{color:#e9bd58;font-size:25px}
+main{max-width:900px;margin:auto;padding:18px}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;background:#181818;color:white;border:1px solid #555;border-radius:9px}
+textarea{min-height:120px}
+.card{background:#151515;border:1px solid #40331c;border-radius:12px;padding:16px;margin:14px 0}
+h3{color:#e8bd61}
+button{background:#c49a42;color:#080808;padding:12px 17px;border:0;border-radius:8px;font-weight:bold;margin:5px 3px;cursor:pointer}
+.result{white-space:pre-wrap;color:#ddd;line-height:1.7}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>AI PLATFORM TROUBLESHOOTER PRO</h1>
+<p>Advanced AI & Technology Problem Solver</p>
+</header>
+<main>
+<div class="card">
+<h3>Platform Selection</h3>
+<select id="platform">
+<option>OpenAI / ChatGPT</option>
+<option>Anthropic Claude</option>
+<option>Google Gemini</option>
+<option>OpenRouter</option>
+<option>GitHub</option>
+<option>n8n</option>
+<option>Vercel</option>
+<option>Firebase</option>
+<option>Supabase</option>
+<option>Other Platform</option>
+</select>
+<h3>Problem Category</h3>
+<select id="type">
+<option>API Error</option>
+<option>Authentication Error</option>
+<option>Model Not Working</option>
+<option>Code Error</option>
+<option>Deployment Error</option>
+<option>Workflow Error</option>
+<option>Performance Problem</option>
+<option>Integration Problem</option>
+<option>Other Problem</option>
+</select>
+<h3>Describe Your Problem</h3>
+<textarea id="problem" placeholder="Paste your error message or describe the problem..."></textarea>
+<button onclick="analyze()">Generate Solution Prompt</button>
+</div>
+<div class="card">
+<h3>Generated Troubleshooting Prompt</h3>
+<div id="output" class="result">Your troubleshooting prompt will appear here.</div>
+<button onclick="copyResult()">Copy Prompt</button>
+</div>
+<div class="card">
+<h3>Platform Knowledge Base</h3>
+<div id="knowledge"></div>
+</div>
+</main>
+<script>
+const database={
+"OpenAI / ChatGPT":[
+"401 Authentication Error",
+"429 Rate Limit",
+"Model Not Found",
+"Invalid Request",
+"JSON Output Error",
+"Tool Calling Error"
+],
+"Anthropic Claude":[
+"API Authentication",
+"Context Limit",
+"Tool Use Error",
+"Invalid Model",
+"Request Timeout"
+],
+"Google Gemini":[
+"API Key Error",
+"Quota Exceeded",
+"Invalid Argument",
+"Model Availability",
+"JSON Response Error"
+],
+"OpenRouter":[
+"Provider Error",
+"Model Unavailable",
+"Insufficient Credits",
+"Rate Limit",
+"Routing Error"
+],
+"GitHub":[
+"Push Rejected",
+"Actions Failed",
+"Pages Deployment",
+"Authentication",
+"Repository Configuration"
+],
+"n8n":[
+"Node Execution Failed",
+"Invalid Credentials",
+"Webhook Error",
+"JSON Parsing",
+"Workflow Connection"
+],
+"Vercel":[
+"Build Failed",
+"Deployment Error",
+"Environment Variables",
+"Domain Configuration"
+],
+"Firebase":[
+"Permission Denied",
+"Authentication Error",
+"Database Rules",
+"Configuration Error"
+],
+"Supabase":[
+"Database Connection",
+"RLS Policy",
+"Authentication",
+"API Error"
+]
+};
+
+function showKnowledge(){
+let p=document.getElementById('platform').value;
+let items=database[p]||["Configuration Error","Integration Error"];
+document.getElementById('knowledge').innerHTML=
+items.map(x=>`<div class="card">${x}</div>`).join('');
+}
+document.getElementById('platform').onchange=showKnowledge;
+
+function analyze(){
+let platform=document.getElementById('platform').value;
+let type=document.getElementById('type').value;
+let problem=document.getElementById('problem').value.trim();
+
+if(!problem){
+alert("Please describe your problem first.");
+return;
+}
+
+let prompt=`You are an expert technical troubleshooting engineer.
+
+PLATFORM: ${platform}
+PROBLEM CATEGORY: ${type}
+ERROR DESCRIPTION:
+${problem}
+
+YOUR TASK:
+1. Identify the exact technical issue.
+2. Explain the root cause.
+3. Check relevant official documentation.
+4. Identify whether this is a platform limitation, configuration error or bug.
+5. Give a step-by-step solution.
+6. Provide corrected code or configuration when needed.
+7. Explain how to verify the fix.
+8. Suggest a safe alternative if the issue cannot be fixed.
+9. Never invent APIs, settings or capabilities.
+10. Protect API keys, passwords and private credentials.
+
+Return a structured and practical troubleshooting report.`;
+
+document.getElementById('output').textContent=prompt;
+}
+
+function copyResult(){
+let t=document.getElementById('output').textContent;
+navigator.clipboard.writeText(t)
+.then(()=>alert("Copied successfully!"))
+.catch(()=>alert("Copy not supported."));
+}
+showKnowledge();
+</script>
+</body>
+</html>
