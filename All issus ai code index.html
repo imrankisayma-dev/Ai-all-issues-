@@ -1,0 +1,133 @@
+this code is all ai issus
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Solution Master</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial}
+header{padding:22px;background:#111;border-bottom:1px solid #b58b35}
+h1{color:#e9bd58;margin:0}
+header p{color:#aaa}
+main{padding:18px;max-width:850px;margin:auto}
+input,select{width:100%;padding:14px;margin:8px 0;background:#191919;color:white;border:1px solid #555;border-radius:9px}
+.card{background:#151515;border:1px solid #40331c;border-radius:12px;padding:17px;margin:14px 0}
+.card h3{color:#edc36a}
+button{background:#c49a42;color:black;border:0;border-radius:8px;padding:11px 16px;font-weight:bold;margin-top:10px}
+.solution{color:#ddd;line-height:1.7}
+.tag{color:#d9ae52;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>AI SOLUTION MASTER</h1>
+<p>Every AI Problem Has a Practical Solution.</p>
+</header>
+<main>
+<h2>AI Knowledge Library</h2>
+<input id="search" placeholder="Search AI problems...">
+<select id="category">
+<option value="all">All Categories</option>
+<option>Coding</option>
+<option>Chatbot</option>
+<option>API</option>
+<option>Automation</option>
+<option>Research</option>
+<option>Images & Video</option>
+</select>
+<div id="results"></div>
+</main>
+<script>
+const problems=[
+{
+title:"AI is not following instructions",
+category:"Chatbot",
+problem:"AI aapki instructions follow nahi kar raha.",
+solution:"Instructions ko clear, numbered aur specific steps mein divide karein. Expected output ka example dein.",
+prompt:"Follow these instructions exactly. First analyze my requirements, then complete each task step by step. Do not skip any requirement. If something is impossible, explain why and suggest an alternative."
+},
+{
+title:"AI is giving incorrect code",
+category:"Coding",
+problem:"AI ka generated code error de raha hai.",
+solution:"Error message aur relevant code share karein. AI se root cause identify karwa kar corrected complete code mangwayein.",
+prompt:"Analyze this code carefully. Identify the root cause of every error. Fix the problems and provide the complete corrected code. Do not use placeholder functions."
+},
+{
+title:"AI is not creating a website",
+category:"Coding",
+problem:"AI website ka complete code nahi bana raha.",
+solution:"Website ke pages, features, design aur technology clearly specify karein.",
+prompt:"Act as a professional web developer. Build a complete responsive website with working navigation, functional buttons, forms, mobile layout and all requested pages. Explain any features that require a backend."
+},
+{
+title:"API is not connecting",
+category:"API",
+problem:"API connect nahi ho rahi.",
+solution:"API URL, authentication, request format, response aur server logs check karein. API keys ko frontend mein expose na karein.",
+prompt:"Help me debug this API integration. Check authentication, endpoint, request headers, JSON payload, server response and error logs. Provide a secure corrected implementation. Never expose API secrets."
+},
+{
+title:"AI is not researching deeply",
+category:"Research",
+problem:"AI sirf short ya incomplete research de raha hai.",
+solution:"Research scope, source requirements, questions aur output format specify karein.",
+prompt:"Conduct structured research on this topic. Separate verified facts from assumptions. Include reliable sources, evidence, limitations and a detailed conclusion. Do not invent references."
+},
+{
+title:"AI is not creating automation",
+category:"Automation",
+problem:"AI workflow complete nahi bana raha.",
+solution:"Trigger, input, processing, output aur error handling define karein.",
+prompt:"Design a complete automation workflow. List every node, its purpose, input, output, configuration and error handling. Identify integrations that require credentials."
+},
+{
+title:"AI image generation is failing",
+category:"Images & Video",
+problem:"AI desired image nahi bana raha.",
+solution:"Subject, environment, composition, lighting, style aur aspect ratio clearly describe karein.",
+prompt:"Create an image based on this detailed brief. Follow the subject, composition, environment, lighting and visual style precisely."
+},
+{
+title:"AI gives incomplete answers",
+category:"Chatbot",
+problem:"AI jawab adhura chhor deta hai.",
+solution:"Output structure aur required sections pehle define karein.",
+prompt:"Give a complete answer. Divide it into numbered sections. Cover all requested points and mention any missing information instead of silently skipping it."
+}
+];
+
+function render(){
+const q=document.getElementById('search').value.toLowerCase();
+const c=document.getElementById('category').value;
+const filtered=problems.filter(p=>
+(c==='all'||p.category===c)&&
+(p.title.toLowerCase().includes(q)||
+p.problem.toLowerCase().includes(q)||
+p.solution.toLowerCase().includes(q))
+);
+document.getElementById('results').innerHTML=
+filtered.map((p,i)=>`
+<div class="card">
+<span class="tag">${p.category}</span>
+<h3>${p.title}</h3>
+<p>${p.problem}</p>
+<p class="solution"><b>Solution:</b> ${p.solution}</p>
+<p class="solution"><b>Ready Prompt:</b><br>${p.prompt}</p>
+<button onclick="copyPrompt(${problems.indexOf(p)})">Copy Prompt</button>
+</div>`).join('')||'<p>No matching problems found.</p>';
+}
+function copyPrompt(i){
+navigator.clipboard.writeText(problems[i].prompt)
+.then(()=>alert('Prompt copied!'))
+.catch(()=>alert('Copy unavailable. Please select the prompt manually.'));
+}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('category').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
