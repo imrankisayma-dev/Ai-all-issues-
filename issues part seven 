@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIVIN Part 7 - AI Automation</title>
+<style>
+body{background:#080808;color:#eee;font-family:Arial;margin:0}
+header,main{padding:20px;max-width:900px;margin:auto}
+h1,h2{color:#eac36c}
+.card{background:#151515;border:1px solid #49371c;padding:18px;border-radius:12px;margin:14px 0;line-height:1.8}
+input{padding:12px;width:95%;background:#222;color:white}
+</style>
+</head>
+<body>
+<header><h1>FIVIN AI KNOWLEDGE</h1>PART 07 • AI AUTOMATION</header>
+<main>
+<h2>Complete Automation Notes</h2>
+<input id="search" placeholder="Search..." oninput="filter()">
+<div id="notes"></div>
+<script>
+const data=[
+["Introduction","AI automation AI models ko software workflows aur business processes se connect karti hai."],
+["Workflow","Workflow ek sequence hai jisme trigger, actions, conditions aur output hote hain."],
+["Trigger","Trigger workflow start karne wala event hai, jaise webhook ya schedule."],
+["Actions","Actions email bhejna, database update karna ya API request karna ho sakta hai."],
+["n8n","n8n ek workflow automation platform hai jo nodes aur integrations provide karta hai."],
+["Webhooks","Webhook external event se workflow activate karne ka mechanism hai."],
+["API Integration","API ke zariye applications ek doosre ko data send aur receive karti hain."],
+["AI Nodes","AI nodes workflows mein model calls aur AI-based processing add karte hain."],
+["Conditions","Conditional logic workflow ko different paths mein divide kar sakti hai."],
+["Data Transformation","Input data ko required output structure mein convert karna data transformation hai."],
+["Error Handling","Failed operations ke liye retry, logging aur alternative paths configure karein."],
+["Business Automation","Invoices, reports, document processing aur customer support automate ho sakte hain."],
+["Security","Credentials secure rakhein aur workflows ko minimum required permissions dein."],
+["Monitoring","Execution history, logs, latency aur failed tasks monitor karein."],
+["Limitations","Third-party downtime, API quotas, incorrect data aur permission restrictions automation ko affect kar sakte hain."]
+];
+function render(a){
+document.getElementById("notes").innerHTML=a.map((x,i)=>`<div class="card"><h2>${i+1}. ${x[0]}</h2>${x[1]}</div>`).join("");
+}
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+render(data.filter(x=>x.join(" ").toLowerCase().includes(q)));
+}
+render(data);
+</script>
+</main>
+</body>
+</html>
