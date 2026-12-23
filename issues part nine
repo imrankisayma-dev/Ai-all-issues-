@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIVIN Part 9 - AI Security</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;margin:0}
+header,main{padding:20px;max-width:900px;margin:auto}
+h1,h2{color:#eac36c}
+.card{background:#151515;border:1px solid #49371c;padding:18px;border-radius:12px;margin:14px 0;line-height:1.8}
+input{padding:12px;width:95%;background:#222;color:white}
+</style>
+</head>
+<body>
+<header><h1>FIVIN AI KNOWLEDGE</h1>PART 09 • AI SECURITY</header>
+<main>
+<h2>Complete AI Security Notes</h2>
+<input id="search" placeholder="Search..." oninput="filter()">
+<div id="notes"></div>
+<script>
+const data=[
+["Introduction","AI security AI systems, data, models aur integrations ko unauthorized access aur misuse se protect karti hai."],
+["Data Privacy","Personal aur confidential data ko protect karna zaroori hai."],
+["API Key Security","API keys ko environment variables ya secure secret manager mein store karein."],
+["Authentication","Authentication verify karta hai ke user ya system kaun hai."],
+["Authorization","Authorization define karta hai ke authenticated user kya kar sakta hai."],
+["Least Privilege","Har user aur agent ko sirf minimum required permissions dein."],
+["Prompt Injection","Malicious input AI ko unintended instructions follow karne ki koshish kar sakta hai."],
+["Input Validation","External input ko validate aur sanitize karein."],
+["Output Validation","AI-generated output ko trusted application code samajhkar blindly execute na karein."],
+["Secure Deployment","HTTPS, secure configuration aur restricted access use karein."],
+["Logging","Security events aur important actions ka audit log rakhein."],
+["Data Retention","Sensitive data ko unnecessary store na karein."],
+["Human Approval","Financial, destructive aur sensitive actions par approval require karein."],
+["Security Testing","Regular authorized security testing aur dependency reviews karein."],
+["Limitations","Koi security measure perfect nahi hota. Defense-in-depth aur continuous monitoring zaroori hain."]
+];
+function render(a){
+document.getElementById("notes").innerHTML=a.map((x,i)=>`<div class="card"><h2>${i+1}. ${x[0]}</h2>${x[1]}</div>`).join("");
+}
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+render(data.filter(x=>x.join(" ").toLowerCase().includes(q)));
+}
+render(data);
+</script>
+</main>
+</body>
+</html>
