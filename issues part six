@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIVIN Part 6 - AI Agents</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;margin:0}
+header,main{padding:20px;max-width:900px;margin:auto}
+h1,h2{color:#eac36c}
+.card{background:#151515;border:1px solid #49371c;padding:18px;border-radius:12px;margin:14px 0;line-height:1.8}
+input{width:95%;padding:12px;background:#222;color:white}
+</style>
+</head>
+<body>
+<header><h1>FIVIN AI KNOWLEDGE</h1>PART 06 • AI AGENTS</header>
+<main>
+<h2>Complete AI Agents Notes</h2>
+<input id="search" placeholder="Search notes..." oninput="filter()">
+<div id="notes"></div>
+<script>
+const data=[
+["Introduction","AI agent ek software system hai jo AI model, instructions aur tools ki madad se tasks complete karne mein madad karta hai."],
+["Agent Architecture","Ismein model, system instructions, tools, state, memory aur orchestration shamil ho sakte hain."],
+["Agent Workflow","User task deta hai, system task analyze karta hai, plan banata hai, permitted tools use karta hai aur output return karta hai."],
+["Single Agent","Ek agent ek specific workflow ya task handle karta hai."],
+["Multi-Agent System","Multiple specialized agents alag roles mein kaam karte hain. Orchestrator unke results coordinate karta hai."],
+["Research Agent","Research agent sources search, information summarize aur references organize kar sakta hai."],
+["Coding Agent","Coding agent code generate, files analyze aur tests propose kar sakta hai."],
+["Automation Agent","Automation agent connected applications ke workflows execute kar sakta hai."],
+["Memory","Memory useful information ko future tasks ke liye retain karne ka mechanism ho sakta hai."],
+["Tools","Tools APIs, search, databases aur other software integrations ho sakte hain."],
+["Agent Permissions","Agent ko sirf zaroori access aur minimum permissions milni chahiye."],
+["Human Approval","Important actions se pehle human approval use karna safer hota hai."],
+["Agent Failures","Wrong tool selection, incorrect assumptions, API failure aur infinite loops possible issues hain."],
+["Agent Testing","Agents ko normal, edge aur failure scenarios mein test karna chahiye."],
+["Agent Limitations","Agent automatically har task nahi kar sakta. Tools, credentials, permissions aur system reliability zaroori hain."]
+];
+function render(a){
+document.getElementById("notes").innerHTML=a.map((x,i)=>`<div class="card"><h2>${i+1}. ${x[0]}</h2>${x[1]}</div>`).join("");
+}
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+render(data.filter(x=>x.join(" ").toLowerCase().includes(q)));
+}
+render(data);
+</script>
+</main>
+</body>
+</html>
