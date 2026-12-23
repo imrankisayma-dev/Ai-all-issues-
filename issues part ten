@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIVIN Part 10 - AI Research</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;margin:0}
+header,main{padding:20px;max-width:900px;margin:auto}
+h1,h2{color:#eac36c}
+.card{background:#151515;border:1px solid #49371c;padding:18px;border-radius:12px;margin:14px 0;line-height:1.8}
+input{padding:12px;width:95%;background:#222;color:white}
+</style>
+</head>
+<body>
+<header><h1>FIVIN AI KNOWLEDGE</h1>PART 10 • AI RESEARCH</header>
+<main>
+<h2>Complete AI Research Notes</h2>
+<input id="search" placeholder="Search..." oninput="filter()">
+<div id="notes"></div>
+<script>
+const data=[
+["Introduction","AI research AI systems ko understand, improve aur evaluate karne ka scientific process hai."],
+["Research Questions","Research shuru karne se pehle clear question aur scope define karein."],
+["Literature Review","Existing research papers aur documentation ko study karein."],
+["Machine Learning","Machine learning data se patterns learn karne ke methods ka field hai."],
+["Deep Learning","Deep learning neural networks ki multiple layers use karti hai."],
+["LLM Research","Language models ki training, inference, evaluation aur limitations important research areas hain."],
+["Benchmarks","Benchmarks standardized tests ke zariye model performance compare karte hain."],
+["Evaluation","Accuracy, robustness, latency, reliability aur cost evaluate karein."],
+["Research Sources","Scientific papers, official documentation aur reputable research institutions use karein."],
+["Fact Verification","Claims ko primary sources aur independent evidence se verify karein."],
+["Experimental Design","Hypothesis, variables, controls aur repeatable methodology define karein."],
+["Research Ethics","Privacy, consent, fairness aur potential harms ko consider karein."],
+["AGI Research","Generalization, reasoning, adaptability aur broad task performance AGI research ke important topics hain."],
+["Future Research","Robotics, multimodal models, efficient training aur AI safety active research areas hain."],
+["Research Limitations","Single benchmark ya demonstration se broad intelligence establish nahi hoti. Results ko context mein interpret karein."]
+];
+function render(a){
+document.getElementById("notes").innerHTML=a.map((x,i)=>`<div class="card"><h2>${i+1}. ${x[0]}</h2>${x[1]}</div>`).join("");
+}
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+render(data.filter(x=>x.join(" ").toLowerCase().includes(q)));
+}
+render(data);
+</script>
+</main>
+</body>
+</html>
